@@ -1,0 +1,61 @@
+﻿file,qori,sumber,gt_surat,gt_range,deteksi_surat,deteksi_range,status,overlap_pct
+Afsah_surat78_ayat1-5.mp3,Afsah,lokal,78,1-5,78,1-5,EXACT_MATCH,100.0
+Afsah_surat78_ayat10-15.mp3,Afsah,lokal,78,10-15,78,10-15,EXACT_MATCH,100.0
+Afsah_surat80_ayat1-10.mp3,Afsah,lokal,80,1-10,80,1-9,PARTIAL_MATCH,90.0
+Afsah_surat89_ayat1-10.mp3,Afsah,lokal,89,1-10,89,6-9,PARTIAL_MATCH,40.0
+Afsah_surat93_ayat1-5.mp3,Afsah,lokal,93,1-5,93,2-5,PARTIAL_MATCH,80.0
+Afsah_surat97_ayat1-5.mp3,Afsah,lokal,97,1-5,97,1-5,EXACT_MATCH,100.0
+Afsah_surat103_ayat1-3.mp3,Afsah,lokal,103,1-3,103,2-3,PARTIAL_MATCH,66.66666666666666
+Afsah_surat105_ayat1-5.mp3,Afsah,lokal,105,1-5,105,1-5,EXACT_MATCH,100.0
+Afsah_surat112_ayat1-4.mp3,Afsah,lokal,112,1-4,112,1-4,EXACT_MATCH,100.0
+Afsah_surat114_ayat1-6.mp3,Afsah,lokal,114,1-6,114,1-6,EXACT_MATCH,100.0
+Afsah_surat88_ayat1-10.mp3,Afsah,lokal,88,1-10,88,2-8,PARTIAL_MATCH,70.0
+Afsah_surat91_ayat1-10.mp3,Afsah,lokal,91,1-10,91,1-10,EXACT_MATCH,100.0
+Afsah_surat96_ayat1-10.mp3,Afsah,lokal,96,1-10,96,1-9,PARTIAL_MATCH,90.0
+Afsah_surat99_ayat1-8.mp3,Afsah,lokal,99,1-8,99,1-8,EXACT_MATCH,100.0
+Afsah_surat102_ayat1-8.mp3,Afsah,lokal,102,1-8,102,1-8,EXACT_MATCH,100.0
+ArshadAli_surat79_ayat1-5.mp3,Arshad Ali,lokal,79,1-5,79,1-5,EXACT_MATCH,100.0
+ArshadAli_surat79_ayat10-20.mp3,Arshad Ali,lokal,79,10-20,79,10-20,EXACT_MATCH,100.0
+ArshadAli_surat81_ayat1-10.mp3,Arshad Ali,lokal,81,1-10,81,1-10,EXACT_MATCH,100.0
+ArshadAli_surat82_ayat1-8.mp3,Arshad Ali,lokal,82,1-8,82,1-8,EXACT_MATCH,100.0
+ArshadAli_surat83_ayat1-10.mp3,Arshad Ali,lokal,83,1-10,83,1-7,PARTIAL_MATCH,70.0
+ArshadAli_surat84_ayat1-8.mp3,Arshad Ali,lokal,84,1-8,84,1-8,EXACT_MATCH,100.0
+ArshadAli_surat85_ayat1-10.mp3,Arshad Ali,lokal,85,1-10,85,1-10,EXACT_MATCH,100.0
+ArshadAli_surat86_ayat1-10.mp3,Arshad Ali,lokal,86,1-10,86,1-10,EXACT_MATCH,100.0
+ArshadAli_surat87_ayat1-10.mp3,Arshad Ali,lokal,87,1-10,87,2-10,PARTIAL_MATCH,90.0
+ArshadAli_surat90_ayat1-10.mp3,Arshad Ali,lokal,90,1-10,90,1-10,EXACT_MATCH,100.0
+ArshadAli_surat92_ayat1-10.mp3,Arshad Ali,lokal,92,1-10,92,1-10,EXACT_MATCH,100.0
+ArshadAli_surat94_ayat1-8.mp3,Arshad Ali,lokal,94,1-8,94,4-7,PARTIAL_MATCH,50.0
+ArshadAli_surat95_ayat1-8.mp3,Arshad Ali,lokal,95,1-8,95,1-8,EXACT_MATCH,100.0
+ArshadAli_surat100_ayat1-8.mp3,Arshad Ali,lokal,100,1-8,100,5-5,PARTIAL_MATCH,12.5
+ArshadAli_surat101_ayat1-8.mp3,Arshad Ali,lokal,101,1-8,101,2-4,PARTIAL_MATCH,37.5
+AbdulBasit_surat79_ayat1-5.mp3,Abdul Basit Murattal,parquet,79,1-5,79,1-3,PARTIAL_MATCH,60.0
+AbdulBasit_surat79_ayat10-20.mp3,Abdul Basit Murattal,parquet,79,10-20,79,10-15,PARTIAL_MATCH,54.54545454545454
+AbdulBasit_surat81_ayat1-10.mp3,Abdul Basit Murattal,parquet,81,1-10,81,1-6,PARTIAL_MATCH,60.0
+AbdulBasit_surat82_ayat1-8.mp3,Abdul Basit Murattal,parquet,82,1-8,82,1-5,PARTIAL_MATCH,62.5
+AbdulBasit_surat83_ayat1-10.mp3,Abdul Basit Murattal,parquet,83,1-10,83,1-6,PARTIAL_MATCH,60.0
+AbdulBasit_surat84_ayat1-8.mp3,Abdul Basit Murattal,parquet,84,1-8,84,1-5,PARTIAL_MATCH,62.5
+AbdulBasit_surat85_ayat1-10.mp3,Abdul Basit Murattal,parquet,85,1-10,85,1-7,PARTIAL_MATCH,70.0
+AbdulBasit_surat86_ayat1-10.mp3,Abdul Basit Murattal,parquet,86,1-10,86,1-6,PARTIAL_MATCH,60.0
+AbdulBasit_surat87_ayat1-10.mp3,Abdul Basit Murattal,parquet,87,1-10,87,1-6,PARTIAL_MATCH,60.0
+AbdulBasit_surat90_ayat1-10.mp3,Abdul Basit Murattal,parquet,90,1-10,90,1-7,PARTIAL_MATCH,70.0
+AbdulBasit_surat92_ayat1-10.mp3,Abdul Basit Murattal,parquet,92,1-10,92,1-6,PARTIAL_MATCH,60.0
+AbdulBasit_surat94_ayat1-8.mp3,Abdul Basit Murattal,parquet,94,1-8,94,1-4,PARTIAL_MATCH,50.0
+AbdulBasit_surat95_ayat1-8.mp3,Abdul Basit Murattal,parquet,95,1-8,95,1-5,PARTIAL_MATCH,62.5
+AbdulBasit_surat100_ayat1-8.mp3,Abdul Basit Murattal,parquet,100,1-8,100,1-5,PARTIAL_MATCH,62.5
+AbdulBasit_surat101_ayat1-8.mp3,Abdul Basit Murattal,parquet,101,1-8,101,1-5,PARTIAL_MATCH,62.5
+Alafasy_surat79_ayat1-5.mp3,Alafasy,parquet,79,1-5,79,1-3,PARTIAL_MATCH,60.0
+Alafasy_surat79_ayat10-20.mp3,Alafasy,parquet,79,10-20,79,10-15,PARTIAL_MATCH,54.54545454545454
+Alafasy_surat81_ayat1-10.mp3,Alafasy,parquet,81,1-10,81,1-6,PARTIAL_MATCH,60.0
+Alafasy_surat82_ayat1-8.mp3,Alafasy,parquet,82,1-8,82,1-5,PARTIAL_MATCH,62.5
+Alafasy_surat83_ayat1-10.mp3,Alafasy,parquet,83,1-10,83,1-6,PARTIAL_MATCH,60.0
+Alafasy_surat84_ayat1-8.mp3,Alafasy,parquet,84,1-8,84,1-5,PARTIAL_MATCH,62.5
+Alafasy_surat85_ayat1-10.mp3,Alafasy,parquet,85,1-10,85,1-7,PARTIAL_MATCH,70.0
+Alafasy_surat86_ayat1-10.mp3,Alafasy,parquet,86,1-10,86,1-6,PARTIAL_MATCH,60.0
+Alafasy_surat87_ayat1-10.mp3,Alafasy,parquet,87,1-10,87,1-6,PARTIAL_MATCH,60.0
+Alafasy_surat90_ayat1-10.mp3,Alafasy,parquet,90,1-10,90,1-7,PARTIAL_MATCH,70.0
+Alafasy_surat92_ayat1-10.mp3,Alafasy,parquet,92,1-10,92,1-5,PARTIAL_MATCH,50.0
+Alafasy_surat94_ayat1-8.mp3,Alafasy,parquet,94,1-8,94,1-6,PARTIAL_MATCH,75.0
+Alafasy_surat95_ayat1-8.mp3,Alafasy,parquet,95,1-8,95,1-5,PARTIAL_MATCH,62.5
+Alafasy_surat100_ayat1-8.mp3,Alafasy,parquet,100,1-8,100,1-5,PARTIAL_MATCH,62.5
+Alafasy_surat101_ayat1-8.mp3,Alafasy,parquet,101,1-8,101,1-5,PARTIAL_MATCH,62.5

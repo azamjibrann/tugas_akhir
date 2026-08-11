@@ -1,0 +1,2 @@
+﻿threshold,total_audio,TP,FP,FN,WER (%),Accuracy (%),Precision (%),Recall (%),F1-Score (%)
+60,2240,2192,18,30,15.72,97.86,99.19,98.65,98.92

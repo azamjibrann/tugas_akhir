@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Identifikasi Ayat — Quran30</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=Scheherazade+New:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap"
+        rel="stylesheet">
+    <style>
+        body {
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        .nav-link {
+            position: relative;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: #38bdf8;
+            transition: width 0.3s;
+        }
+
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .ayat-card {
+            animation: fadeIn 0.4s ease forwards;
+            opacity: 0;
+        }
+
+        @keyframes pulse-ring {
+            0% {
+                transform: scale(1);
+                opacity: 0.8;
+            }
+
+            100% {
+                transform: scale(1.8);
+                opacity: 0;
+            }
+        }
+
+        .pulse-ring {
+            animation: pulse-ring 1.5s ease-out infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .spinner {
+            animation: spin 1s linear infinite;
+        }
+
+        .drop-zone {
+            border: 2px dashed rgba(56, 189, 248, 0.25);
+            transition: all 0.3s;
+        }
+
+        .drop-zone.dragover {
+            border-color: #38bdf8;
+            background: rgba(56, 189, 248, 0.05);
+        }
+
+        .tab-btn.active {
+            color: #38bdf8;
+            border-bottom: 2px solid #38bdf8;
+        }
+    </style>
+</head>
+
+<body class="bg-[#080f1e] text-slate-200 overflow-x-hidden">
+
+    <!-- Background gradient -->
+    <div class="fixed inset-0 pointer-events-none z-0"
+        style="background: radial-gradient(ellipse 80% 50% at 20% 10%, rgba(56,189,248,0.06) 0%, transparent 60%), radial-gradient(ellipse 60% 40% at 80% 80%, rgba(201,168,76,0.04) 0%, transparent 50%);">
+    </div>
+
+    <!-- Navbar -->
+    <nav
+        class="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-5 md:px-8 py-4 md:py-5 bg-[#080f1e]/90 backdrop-blur-xl border-b border-[#38bdf8]/10">
+        <a href="index.html"
+            class="font-['Cormorant_Garamond'] text-xl md:text-2xl font-bold text-[#38bdf8] tracking-wide no-underline">
+            Quran<span class="text-[#c9a84c]">30</span>
+        </a>
+        <ul class="hidden md:flex gap-8 list-none m-0 p-0">
+            <li><a href="index.html"
+                    class="nav-link text-slate-400 hover:text-[#38bdf8] text-sm tracking-widest no-underline transition-colors">Beranda</a>
+            </li>
+            <li><a href="quran.html"
+                    class="nav-link text-slate-400 hover:text-[#38bdf8] text-sm tracking-widest no-underline transition-colors">Al-Quran</a>
+            </li>
+            <li><a href="identifikasi.html"
+                    class="nav-link active text-[#38bdf8] text-sm tracking-widest no-underline">Identifikasi</a></li>
+        </ul>
+        <div class="flex md:hidden gap-3 items-center">
+            <a href="index.html"
+                class="text-slate-400 text-xs no-underline hover:text-[#38bdf8] transition-colors">Beranda</a>
+            <a href="quran.html"
+                class="text-slate-400 text-xs no-underline hover:text-[#38bdf8] transition-colors">Al-Quran</a>
+        </div>
+    </nav>
+
+    <div class="relative z-10 pt-24 pb-16 px-8 max-w-3xl mx-auto">
+
+        <!-- Header -->
+        <div class="text-center mb-12">
+            <p class="text-xs tracking-widest uppercase text-[#38bdf8] mb-3">AI · Whisper · Fuzzy Matching</p>
+            <h1 class="font-['Cormorant_Garamond'] text-5xl font-semibold mb-4">Identifikasi Ayat Al-Quran</h1>
+            <p class="text-slate-400 leading-relaxed max-w-lg mx-auto">
+                Rekam suara atau upload file audio bacaan Al-Quran Juz 30. Sistem akan mendeteksi surat dan ayat secara
+                otomatis.
+            </p>
+        </div>
+
+        <!-- Input Card -->
+        <div class="bg-[#0d1a2e] border border-[#38bdf8]/15 rounded-2xl overflow-hidden mb-8">
+
+            <!-- Tabs -->
+            <div class="flex border-b border-[#38bdf8]/10">
+                <button onclick="switchTab('rekam')" id="tab-rekam"
+                    class="tab-btn active flex-1 py-4 text-sm font-medium tracking-wide transition-colors text-[#38bdf8] border-b-2 border-[#38bdf8]">
+                    🎙️ Rekam Suara
+                </button>
+                <button onclick="switchTab('upload')" id="tab-upload"
+                    class="tab-btn flex-1 py-4 text-sm font-medium tracking-wide transition-colors text-slate-400 border-b-2 border-transparent">
+                    📁 Upload File
+                </button>
+            </div>
+
+            <!-- Tab Rekam -->
+            <div id="panel-rekam" class="p-8 text-center">
+                <p class="text-slate-400 text-sm mb-8">Tekan tombol mikrofon untuk mulai merekam, tekan lagi untuk
+                    berhenti.</p>
+
+                <!-- Record Button -->
+                <div class="flex flex-col items-center gap-6">
+                    <div class="relative">
+                        <div id="pulseRing" class="hidden absolute inset-0 rounded-full bg-red-500/30 pulse-ring"></div>
+                        <button id="recordBtn" onclick="toggleRecord()"
+                            class="relative w-24 h-24 rounded-full bg-gradient-to-br from-[#38bdf8] to-sky-600 flex items-center justify-center text-4xl text-[#080f1e] shadow-lg hover:scale-105 transition-all duration-300"
+                            style="box-shadow: 0 0 30px rgba(56,189,248,0.3);">
+                            🎙️
+                        </button>
+                    </div>
+                    <div id="recordStatus" class="text-slate-400 text-sm">Siap merekam</div>
+                    <div id="recordTimer" class="hidden font-['Cormorant_Garamond'] text-3xl text-red-400">0:00</div>
+                </div>
+
+                <!-- Audio Preview Rekam -->
+                <div id="audioPreviewRekam" class="hidden mt-8">
+                    <audio id="audioPlayerRekam" controls class="w-full rounded-lg mb-4"></audio>
+                    <button onclick="identifikasiAudio('rekam')"
+                        class="w-full bg-gradient-to-r from-sky-500 to-[#38bdf8] text-[#080f1e] font-semibold py-3 rounded-xl hover:-translate-y-0.5 transition-all duration-300"
+                        style="box-shadow: 0 0 20px rgba(56,189,248,0.2);">
+                        🔍 Identifikasi Ayat
+                    </button>
+                </div>
+            </div>
+
+            <!-- Tab Upload -->
+            <div id="panel-upload" class="hidden p-8">
+                <div id="dropZone" class="drop-zone rounded-xl p-10 text-center cursor-pointer"
+                    onclick="document.getElementById('fileInput').click()" ondragover="handleDragOver(event)"
+                    ondragleave="handleDragLeave(event)" ondrop="handleDrop(event)">
+                    <div class="text-5xl mb-4">📁</div>
+                    <p class="text-slate-300 font-medium mb-1">Klik atau drag & drop file audio</p>
+                    <p class="text-slate-500 text-sm">Format: MP3, WAV, WEBM</p>
+                    <input type="file" id="fileInput" class="hidden" accept=".mp3,.wav,.webm"
+                        onchange="handleFileSelect(event)" />
+                </div>
+
+                <!-- Audio Preview Upload -->
+                <div id="audioPreviewUpload" class="hidden mt-6">
+                    <div id="fileName" class="text-slate-400 text-sm mb-3 text-center"></div>
+                    <audio id="audioPlayerUpload" controls class="w-full rounded-lg mb-4"></audio>
+                    <button onclick="identifikasiAudio('upload')"
+                        class="w-full bg-gradient-to-r from-sky-500 to-[#38bdf8] text-[#080f1e] font-semibold py-3 rounded-xl hover:-translate-y-0.5 transition-all duration-300"
+                        style="box-shadow: 0 0 20px rgba(56,189,248,0.2);">
+                        🔍 Identifikasi Ayat
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Loading -->
+        <div id="loadingBox" class="hidden bg-[#0d1a2e] border border-[#38bdf8]/15 rounded-2xl p-10 text-center mb-8">
+            <div class="w-12 h-12 border-2 border-[#38bdf8]/20 border-t-[#38bdf8] rounded-full spinner mx-auto mb-4">
+            </div>
+            <p class="text-slate-300 font-medium mb-1">Memproses audio...</p>
+            <p class="text-slate-500 text-sm">Whisper sedang mentranskripsi, mohon tunggu</p>
+        </div>
+
+        <!-- Hasil -->
+        <div id="hasilBox" class="hidden">
+            <div class="flex items-center gap-3 mb-6">
+                <div class="w-2 h-2 rounded-full bg-[#38bdf8]"></div>
+                <h2 class="font-['Cormorant_Garamond'] text-2xl font-semibold">Hasil Identifikasi</h2>
+            </div>
+
+            <!-- Transkripsi -->
+            <div class="bg-[#0d1a2e] border border-[#38bdf8]/10 rounded-xl p-5 mb-4">
+                <p class="text-xs tracking-widest uppercase text-[#38bdf8] mb-2">Transkripsi Whisper</p>
+                <p id="transkripsiText"
+                    class="font-['Scheherazade_New'] text-xl text-slate-200 text-right leading-loose"></p>
+            </div>
+
+            <!-- Jumlah ayat -->
+            <p id="jumlahAyat" class="text-slate-400 text-sm mb-4"></p>
+
+            <!-- Ayat Cards -->
+            <div id="ayatHasil" class="space-y-4"></div>
+
+            <!-- Reset -->
+            <button onclick="resetHasil()"
+                class="mt-6 w-full bg-transparent border border-white/10 text-slate-400 py-3 rounded-xl hover:border-[#38bdf8]/40 hover:text-[#38bdf8] transition-all duration-300 text-sm">
+                🔄 Identifikasi Ulang
+            </button>
+        </div>
+
+    </div>
+
+    <script>
+        const API = 'http://localhost:8000';
+        let mediaRecorder = null;
+        let audioChunks = [];
+        let recordedBlob = null;
+        let uploadedFile = null;
+        let timerInterval = null;
+        let seconds = 0;
+
+        // Switch tab
+        function switchTab(tab) {
+            ['rekam', 'upload'].forEach(t => {
+                document.getElementById(`panel-${t}`).classList.add('hidden');
+                document.getElementById(`tab-${t}`).classList.remove('active', 'text-[#38bdf8]', 'border-[#38bdf8]');
+                document.getElementById(`tab-${t}`).classList.add('text-slate-400', 'border-transparent');
+            });
+            document.getElementById(`panel-${tab}`).classList.remove('hidden');
+            document.getElementById(`tab-${tab}`).classList.add('active', 'text-[#38bdf8]', 'border-[#38bdf8]');
+            document.getElementById(`tab-${tab}`).classList.remove('text-slate-400', 'border-transparent');
+        }
+
+        // Toggle record
+        async function toggleRecord() {
+            if (!mediaRecorder || mediaRecorder.state === 'inactive') {
+                await startRecord();
+            } else {
+                stopRecord();
+            }
+        }
+
+        async function startRecord() {
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                mediaRecorder = new MediaRecorder(stream);
+                audioChunks = [];
+                mediaRecorder.ondataavailable = e => audioChunks.push(e.data);
+                mediaRecorder.onstop = () => {
+                    recordedBlob = new Blob(audioChunks, { type: 'audio/wav' });
+                    const url = URL.createObjectURL(recordedBlob);
+                    document.getElementById('audioPlayerRekam').src = url;
+                    document.getElementById('audioPreviewRekam').classList.remove('hidden');
+                    stream.getTracks().forEach(t => t.stop());
+                };
+                mediaRecorder.start();
+
+                // UI
+                document.getElementById('recordBtn').innerHTML = '⏹️';
+                document.getElementById('recordBtn').style.background = 'linear-gradient(135deg, #ef4444, #dc2626)';
+                document.getElementById('recordBtn').style.boxShadow = '0 0 30px rgba(239,68,68,0.4)';
+                document.getElementById('pulseRing').classList.remove('hidden');
+                document.getElementById('recordStatus').textContent = 'Sedang merekam...';
+                document.getElementById('recordStatus').classList.add('text-red-400');
+                document.getElementById('recordTimer').classList.remove('hidden');
+                document.getElementById('audioPreviewRekam').classList.add('hidden');
+
+                seconds = 0;
+                timerInterval = setInterval(() => {
+                    seconds++;
+                    const m = Math.floor(seconds / 60);
+                    const s = seconds % 60;
+                    document.getElementById('recordTimer').textContent = `${m}:${s.toString().padStart(2, '0')}`;
+                }, 1000);
+
+            } catch (e) {
+                alert('Akses mikrofon ditolak. Izinkan akses mikrofon di browser.');
+            }
+        }
+
+        function stopRecord() {
+            if (mediaRecorder) mediaRecorder.stop();
+            clearInterval(timerInterval);
+            document.getElementById('recordBtn').innerHTML = '🎙️';
+            document.getElementById('recordBtn').style.background = 'linear-gradient(135deg, #38bdf8, #0ea5e9)';
+            document.getElementById('recordBtn').style.boxShadow = '0 0 30px rgba(56,189,248,0.3)';
+            document.getElementById('pulseRing').classList.add('hidden');
+            document.getElementById('recordStatus').textContent = 'Rekaman selesai';
+            document.getElementById('recordStatus').classList.remove('text-red-400');
+            document.getElementById('recordTimer').classList.add('hidden');
+        }
+
+        // File upload
+        function handleFileSelect(e) {
+            const file = e.target.files[0];
+            if (file) setUploadedFile(file);
+        }
+
+        function handleDragOver(e) {
+            e.preventDefault();
+            document.getElementById('dropZone').classList.add('dragover');
+        }
+
+        function handleDragLeave() {
+            document.getElementById('dropZone').classList.remove('dragover');
+        }
+
+        function handleDrop(e) {
+            e.preventDefault();
+            document.getElementById('dropZone').classList.remove('dragover');
+            const file = e.dataTransfer.files[0];
+            if (file) setUploadedFile(file);
+        }
+
+        function setUploadedFile(file) {
+            uploadedFile = file;
+            const url = URL.createObjectURL(file);
+            document.getElementById('audioPlayerUpload').src = url;
+            document.getElementById('fileName').textContent = `📎 ${file.name} (${(file.size / 1024).toFixed(1)} KB)`;
+            document.getElementById('audioPreviewUpload').classList.remove('hidden');
+        }
+
+        // Identifikasi
+        async function identifikasiAudio(source) {
+            let blob, filename;
+            if (source === 'rekam') {
+                if (!recordedBlob) return;
+                blob = recordedBlob;
+                filename = 'rekaman.wav';
+            } else {
+                if (!uploadedFile) return;
+                blob = uploadedFile;
+                filename = uploadedFile.name;
+            }
+
+            // Show loading
+            document.getElementById('loadingBox').classList.remove('hidden');
+            document.getElementById('hasilBox').classList.add('hidden');
+
+            try {
+                const formData = new FormData();
+                formData.append('file', blob, filename);
+
+                const res = await fetch(`${API}/identifikasi`, { method: 'POST', body: formData });
+                const data = await res.json();
+
+                document.getElementById('loadingBox').classList.add('hidden');
+
+                if (data.error) {
+                    alert(data.error);
+                    return;
+                }
+
+                tampilkanHasil(data);
+
+            } catch (e) {
+                document.getElementById('loadingBox').classList.add('hidden');
+                alert('Gagal terhubung ke backend. Pastikan backend berjalan.');
+            }
+        }
+
+        // Tampilkan hasil
+        function tampilkanHasil(data) {
+            document.getElementById('transkripsiText').textContent = data.transkripsi;
+            document.getElementById('jumlahAyat').textContent = `${data.jumlah_ayat} ayat ditemukan`;
+
+            const container = document.getElementById('ayatHasil');
+            container.innerHTML = data.ayat.map((ayat, i) => `
+        <div class="ayat-card bg-[#0d1a2e] border border-[#38bdf8]/10 rounded-2xl p-6 hover:border-[#38bdf8]/25 transition-all duration-300" style="animation-delay: ${i * 80}ms;">
+          <div class="flex items-center justify-between mb-4">
+            <div class="flex items-center gap-3">
+              <div class="w-8 h-8 rounded-full bg-[#38bdf8]/10 border border-[#38bdf8]/20 flex items-center justify-center text-[#38bdf8] text-xs font-semibold">
+                ${ayat.nomor_ayat}
+              </div>
+              <div>
+                <div class="font-medium text-sm text-slate-200">${ayat.nama_surat}</div>
+                <div class="text-xs text-slate-500">Surat ke-${ayat.nomor_surat} · Ayat ${ayat.nomor_ayat}</div>
+              </div>
+            </div>
+            <div class="bg-[#38bdf8]/10 border border-[#38bdf8]/20 text-[#38bdf8] text-xs px-3 py-1 rounded-full">
+              ${ayat.skor}%
+            </div>
+          </div>
+          <div class="font-['Scheherazade_New'] text-2xl text-slate-100 text-right leading-loose mb-4">
+            ${ayat.teks_arab}
+          </div>
+          <div class="border-t border-[#38bdf8]/10 pt-4">
+            <p class="text-slate-400 text-sm leading-relaxed italic">${ayat.terjemahan}</p>
+          </div>
+        </div>
+      `).join('');
+
+            document.getElementById('hasilBox').classList.remove('hidden');
+            document.getElementById('hasilBox').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        // Reset
+        function resetHasil() {
+            document.getElementById('hasilBox').classList.add('hidden');
+            document.getElementById('audioPreviewRekam').classList.add('hidden');
+            document.getElementById('audioPreviewUpload').classList.add('hidden');
+            recordedBlob = null;
+            uploadedFile = null;
+            document.getElementById('fileInput').value = '';
+            document.getElementById('recordStatus').textContent = 'Siap merekam';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+
+</html>

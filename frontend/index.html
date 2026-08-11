@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quran Juz 30 — Identifikasi Ayat</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=Scheherazade+New:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap"
+        rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#080f1e',
+                        card: '#0d1a2e',
+                        card2: '#112240',
+                        accent: '#38bdf8',
+                        accent2: '#7dd3fc',
+                        gold: '#c9a84c',
+                    },
+                    fontFamily: {
+                        display: ['Cormorant Garamond', 'serif'],
+                        arabic: ['Scheherazade New', 'serif'],
+                        body: ['DM Sans', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .nav-link {
+            position: relative;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: #38bdf8;
+            transition: width 0.3s;
+        }
+
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+
+        @keyframes fadeDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .anim-1 {
+            animation: fadeDown 0.8s 0s ease forwards;
+            opacity: 0;
+        }
+
+        .anim-2 {
+            animation: fadeDown 0.8s 0.15s ease forwards;
+            opacity: 0;
+        }
+
+        .anim-3 {
+            animation: fadeDown 0.8s 0.3s ease forwards;
+            opacity: 0;
+        }
+
+        .anim-4 {
+            animation: fadeDown 0.8s 0.45s ease forwards;
+            opacity: 0;
+        }
+
+        .anim-5 {
+            animation: fadeDown 0.8s 0.6s ease forwards;
+            opacity: 0;
+        }
+    </style>
+</head>
+
+<body class="bg-[#080f1e] text-slate-200 overflow-x-hidden">
+
+    <!-- Background gradient -->
+    <div class="fixed inset-0 pointer-events-none z-0"
+        style="background: radial-gradient(ellipse 80% 50% at 20% 10%, rgba(56,189,248,0.08) 0%, transparent 60%), radial-gradient(ellipse 60% 40% at 80% 80%, rgba(201,168,76,0.06) 0%, transparent 50%);">
+    </div>
+
+    <!-- Navbar -->
+    <nav
+        class="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-5 md:px-8 py-4 md:py-5 bg-[#080f1e]/90 backdrop-blur-xl border-b border-[#38bdf8]/10">
+        <a href="index.html"
+            class="font-['Cormorant_Garamond'] text-xl md:text-2xl font-bold text-[#38bdf8] tracking-wide no-underline">
+            Quran<span class="text-[#c9a84c]">30</span>
+        </a>
+        <ul class="hidden md:flex gap-8 list-none m-0 p-0">
+            <li><a href="index.html"
+                    class="nav-link active text-[#38bdf8] text-sm tracking-widest no-underline">Beranda</a></li>
+            <li><a href="quran.html"
+                    class="nav-link text-slate-400 hover:text-[#38bdf8] text-sm tracking-widest no-underline transition-colors">Al-Quran</a>
+            </li>
+            <li><a href="identifikasi.html"
+                    class="nav-link text-slate-400 hover:text-[#38bdf8] text-sm tracking-widest no-underline transition-colors">Identifikasi</a>
+            </li>
+        </ul>
+        <div class="flex md:hidden gap-3 items-center">
+            <a href="quran.html"
+                class="text-slate-400 text-xs no-underline hover:text-[#38bdf8] transition-colors">Al-Quran</a>
+            <a href="identifikasi.html"
+                class="text-slate-400 text-xs no-underline hover:text-[#38bdf8] transition-colors">Identifikasi</a>
+        </div>
+    </nav>
+
+    <div class="relative z-10">
+
+        <!-- Hero -->
+        <section class="min-h-screen flex flex-col items-center justify-center text-center px-8 pt-24 pb-16">
+            <div
+                class="anim-1 inline-flex items-center gap-2 bg-[#38bdf8]/10 border border-[#38bdf8]/20 text-[#38bdf8] px-4 py-2 rounded-full text-xs tracking-widest uppercase mb-8">
+                ✦ Juz 30 · 37 Surat · 564 Ayat
+            </div>
+            <div class="anim-2 font-['Scheherazade_New'] text-5xl text-[#c9a84c] mb-4 leading-loose">
+                بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ
+            </div>
+            <h1 class="anim-3 font-['Cormorant_Garamond'] font-light text-6xl leading-tight mb-6">
+                Baca & Kenali<br>
+                <strong
+                    class="font-bold bg-gradient-to-r from-[#38bdf8] to-[#7dd3fc] bg-clip-text text-transparent">Ayat
+                    Al-Quran</strong>
+            </h1>
+            <p class="anim-4 text-slate-400 text-lg max-w-lg leading-relaxed mb-12">
+                Platform digital untuk membaca Al-Quran Juz 30 lengkap dengan terjemahan, serta teknologi identifikasi
+                ayat dari suara secara otomatis.
+            </p>
+            <div class="anim-5 flex gap-4 flex-wrap justify-center">
+                <a href="quran.html"
+                    class="bg-gradient-to-r from-sky-500 to-[#38bdf8] text-[#080f1e] font-semibold px-8 py-3 rounded-lg no-underline hover:-translate-y-1 transition-all duration-300"
+                    style="box-shadow:0 0 30px rgba(56,189,248,0.25);">
+                    📖 Baca Al-Quran
+                </a>
+                <a href="identifikasi.html"
+                    class="bg-transparent text-slate-200 px-8 py-3 rounded-lg font-medium no-underline border border-white/15 hover:-translate-y-1 hover:border-[#38bdf8] hover:text-[#38bdf8] transition-all duration-300">
+                    🎙️ Identifikasi Ayat
+                </a>
+            </div>
+            <div class="w-px h-20 mt-12 bg-gradient-to-b from-transparent via-[#38bdf8] to-transparent"></div>
+        </section>
+
+        <!-- Fitur Utama -->
+        <section class="py-20 px-8 max-w-5xl mx-auto">
+            <div class="reveal">
+                <p class="text-xs tracking-widest uppercase text-[#38bdf8] mb-3">Fitur</p>
+                <h2 class="font-['Cormorant_Garamond'] text-5xl font-semibold mb-12 leading-tight">Apa yang bisa kamu
+                    lakukan?</h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div
+                    class="reveal bg-[#0d1a2e] border border-[#38bdf8]/10 rounded-2xl p-8 hover:bg-[#112240] hover:border-[#38bdf8]/25 hover:-translate-y-1.5 transition-all duration-300">
+                    <div class="w-12 h-12 bg-[#38bdf8]/10 rounded-xl flex items-center justify-center text-2xl mb-5">📖
+                    </div>
+                    <h3 class="font-['Cormorant_Garamond'] text-xl font-semibold mb-3">Baca Al-Quran Juz 30</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">Baca seluruh surat dalam Juz 30 lengkap dengan
+                        teks Arab dan terjemahan bahasa Indonesia yang jelas.</p>
+                </div>
+                <div
+                    class="reveal bg-[#0d1a2e] border border-[#38bdf8]/10 rounded-2xl p-8 hover:bg-[#112240] hover:border-[#38bdf8]/25 hover:-translate-y-1.5 transition-all duration-300">
+                    <div class="w-12 h-12 bg-[#38bdf8]/10 rounded-xl flex items-center justify-center text-2xl mb-5">🎙️
+                    </div>
+                    <h3 class="font-['Cormorant_Garamond'] text-xl font-semibold mb-3">Identifikasi Ayat dari Suara</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">Rekam atau upload audio bacaan Al-Quran, sistem
+                        akan otomatis mendeteksi surat dan ayat yang dibaca menggunakan AI.</p>
+                </div>
+                <div
+                    class="reveal bg-[#0d1a2e] border border-[#38bdf8]/10 rounded-2xl p-8 hover:bg-[#112240] hover:border-[#38bdf8]/25 hover:-translate-y-1.5 transition-all duration-300">
+                    <div class="w-12 h-12 bg-[#38bdf8]/10 rounded-xl flex items-center justify-center text-2xl mb-5">🔍
+                    </div>
+                    <h3 class="font-['Cormorant_Garamond'] text-xl font-semibold mb-3">Teknologi AI Whisper</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">Menggunakan model Whisper Medium dari OpenAI yang
+                        mampu mentranskripsi bahasa Arab dengan akurasi tinggi.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Manfaat -->
+        <section class="py-20 px-8 max-w-5xl mx-auto">
+            <div class="reveal">
+                <p class="text-xs tracking-widest uppercase text-[#c9a84c] mb-3">Manfaat</p>
+                <h2 class="font-['Cormorant_Garamond'] text-5xl font-semibold mb-12 leading-tight">Manfaat Membaca
+                    Al-Quran</h2>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                <div
+                    class="reveal bg-[#0d1a2e] border border-[#c9a84c]/15 rounded-xl p-7 hover:border-[#c9a84c]/35 hover:-translate-y-1 transition-all duration-300">
+                    <div class="font-['Cormorant_Garamond'] text-5xl font-bold text-[#c9a84c]/30 leading-none mb-2">01
+                    </div>
+                    <div class="text-[#c9a84c] font-semibold text-sm mb-2">Ketenangan Hati</div>
+                    <p class="text-slate-400 text-sm leading-relaxed">Membaca Al-Quran memberikan ketenangan jiwa dan
+                        kedamaian hati bagi setiap muslim yang membacanya dengan penuh penghayatan.</p>
+                </div>
+                <div
+                    class="reveal bg-[#0d1a2e] border border-[#c9a84c]/15 rounded-xl p-7 hover:border-[#c9a84c]/35 hover:-translate-y-1 transition-all duration-300">
+                    <div class="font-['Cormorant_Garamond'] text-5xl font-bold text-[#c9a84c]/30 leading-none mb-2">02
+                    </div>
+                    <div class="text-[#c9a84c] font-semibold text-sm mb-2">Pahala Berlipat</div>
+                    <p class="text-slate-400 text-sm leading-relaxed">Setiap huruf yang dibaca dari Al-Quran bernilai
+                        satu kebaikan, dan setiap kebaikan dibalas dengan sepuluh kebaikan serupa.</p>
+                </div>
+                <div
+                    class="reveal bg-[#0d1a2e] border border-[#c9a84c]/15 rounded-xl p-7 hover:border-[#c9a84c]/35 hover:-translate-y-1 transition-all duration-300">
+                    <div class="font-['Cormorant_Garamond'] text-5xl font-bold text-[#c9a84c]/30 leading-none mb-2">03
+                    </div>
+                    <div class="text-[#c9a84c] font-semibold text-sm mb-2">Syafaat di Hari Kiamat</div>
+                    <p class="text-slate-400 text-sm leading-relaxed">Al-Quran akan menjadi penolong (syafaat) bagi
+                        pembacanya di hari kiamat sebagaimana dijanjikan oleh Rasulullah SAW.</p>
+                </div>
+                <div
+                    class="reveal bg-[#0d1a2e] border border-[#c9a84c]/15 rounded-xl p-7 hover:border-[#c9a84c]/35 hover:-translate-y-1 transition-all duration-300">
+                    <div class="font-['Cormorant_Garamond'] text-5xl font-bold text-[#c9a84c]/30 leading-none mb-2">04
+                    </div>
+                    <div class="text-[#c9a84c] font-semibold text-sm mb-2">Obat Penyakit</div>
+                    <p class="text-slate-400 text-sm leading-relaxed">Al-Quran adalah penyembuh bagi penyakit hati dan
+                        jiwa. Bacaan Al-Quran terbukti memberikan efek positif bagi kesehatan.</p>
+                </div>
+                <div
+                    class="reveal bg-[#0d1a2e] border border-[#c9a84c]/15 rounded-xl p-7 hover:border-[#c9a84c]/35 hover:-translate-y-1 transition-all duration-300">
+                    <div class="font-['Cormorant_Garamond'] text-5xl font-bold text-[#c9a84c]/30 leading-none mb-2">05
+                    </div>
+                    <div class="text-[#c9a84c] font-semibold text-sm mb-2">Meningkatkan Iman</div>
+                    <p class="text-slate-400 text-sm leading-relaxed">Membaca dan memahami Al-Quran secara rutin dapat
+                        memperkuat keimanan dan ketaqwaan seorang muslim.</p>
+                </div>
+                <div
+                    class="reveal bg-[#0d1a2e] border border-[#c9a84c]/15 rounded-xl p-7 hover:border-[#c9a84c]/35 hover:-translate-y-1 transition-all duration-300">
+                    <div class="font-['Cormorant_Garamond'] text-5xl font-bold text-[#c9a84c]/30 leading-none mb-2">06
+                    </div>
+                    <div class="text-[#c9a84c] font-semibold text-sm mb-2">Panduan Hidup</div>
+                    <p class="text-slate-400 text-sm leading-relaxed">Al-Quran adalah pedoman lengkap yang memberikan
+                        petunjuk dalam setiap aspek kehidupan manusia di dunia dan akhirat.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA -->
+        <section class="py-10 px-8 max-w-5xl mx-auto mb-16">
+            <div
+                class="reveal relative bg-gradient-to-br from-sky-900/30 to-[#112240] border border-[#38bdf8]/20 rounded-3xl p-16 text-center overflow-hidden">
+                <div class="absolute inset-0 pointer-events-none"
+                    style="background: radial-gradient(circle, rgba(56,189,248,0.05) 0%, transparent 60%);"></div>
+                <div class="font-['Scheherazade_New'] text-4xl text-[#c9a84c] mb-4 relative z-10">اقْرَأْ بِاسْمِ
+                    رَبِّكَ</div>
+                <h2 class="font-['Cormorant_Garamond'] text-5xl font-semibold mb-4 relative z-10">Mulai
+                    Perjalanan<br>Membaca Al-Quran</h2>
+                <p class="text-slate-400 mb-8 relative z-10">Baca Juz 30 sekarang atau coba fitur identifikasi ayat
+                    dengan suaramu.</p>
+                <div class="flex gap-4 justify-center flex-wrap relative z-10">
+                    <a href="quran.html"
+                        class="bg-gradient-to-r from-sky-500 to-[#38bdf8] text-[#080f1e] font-semibold px-8 py-3 rounded-lg no-underline hover:-translate-y-1 transition-all duration-300"
+                        style="box-shadow:0 0 30px rgba(56,189,248,0.25);">
+                        Baca Sekarang
+                    </a>
+                    <a href="identifikasi.html"
+                        class="bg-transparent text-slate-200 px-8 py-3 rounded-lg font-medium no-underline border border-white/15 hover:-translate-y-1 hover:border-[#38bdf8] hover:text-[#38bdf8] transition-all duration-300">
+                        Coba Identifikasi
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="border-t border-white/5 py-8 text-center text-slate-500 text-sm">
+            <p>© 2025 Quran30 · Dibuat untuk Tugas Akhir · Identifikasi Ayat Al-Quran Berbasis AI</p>
+        </footer>
+
+    </div>
+
+    <script>
+        const reveals = document.querySelectorAll('.reveal');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry, i) => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => entry.target.classList.add('visible'), i * 100);
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+        reveals.forEach(el => observer.observe(el));
+    </script>
+</body>
+
+</html>
