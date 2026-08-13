@@ -331,7 +331,7 @@ def identifikasi():
             return jsonify({'error': 'Tidak ada teks yang berhasil ditranskripsi'}), 400
 
         # Deteksi ayat
-        hasil = deteksi_range_ayat(teks_asr, df_db, threshold=60, max_gap=2)
+        hasil = deteksi_range_ayat(teks_asr, df_db, threshold=60, max_gap=1)
 
         if hasil is None:
             return jsonify({'error': 'Ayat tidak ditemukan dalam database Juz 30'}), 404
